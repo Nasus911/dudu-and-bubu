@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Initial Invitation */
+        .invitation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 100;
+            transition: opacity 0.8s ease-out;
+            opacity: 1;
+        }
+
+        .invitation.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .invitation h1 {
+            font-size: 3.5em;
+            color: #5a4a42;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .invitation p {
+            font-size: 1.3em;
+            color: #8b7355;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .invitation-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c98a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(201, 138, 138, 0.3);
+            text-decoration: none;
+        }
+
+        .invitation-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 138, 138, 0.5);
+            background: linear-gradient(135deg, #e0b5b5 0%, #d49898 100%);
+        }
+
+        .invitation-button:active {
+            transform: translateY(0);
+        }
+
+        /* Flower Container */
+        .flower-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in 0.3s;
+            z-index: 50;
+        }
+
+        .flower-container.visible {
+            opacity: 1;
+        }
+
+        .flower {
+            position: absolute;
+            animation: bloom 0.8s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            from {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Message */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            max-width: 90%;
+        }
+
+        .message.show {
+            animation: fadeInMessage 2s ease-in-out 0s forwards;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .message h2 {
+            font-size: 2.5em;
+            color: #5a4a42;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .message p {
+            font-size: 1.2em;
+            color: #3d2817;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* SVG Styling */
+        svg {
+            filter: drop-shadow(0 2px 4px rgba(90, 74, 66, 0.1));
+        }
+
+        /* Rose */
+        .rose-petal {
+            fill: #e74c3c;
+            opacity: 0.9;
+        }
+
+        .rose-petal-dark {
+            fill: #c0392b;
+        }
+
+        .rose-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Tulip */
+        .tulip-petal {
+            fill: #f39c12;
+            opacity: 0.85;
+        }
+
+        .tulip-petal-alt {
+            fill: #e67e22;
+        }
+
+        .tulip-stem {
+            stroke: #2ecc71;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Cherry Blossom */
+        .blossom-petal {
+            fill: #f1c40f;
+            opacity: 0.9;
+        }
+
+        .blossom-center {
+            fill: #e74c3c;
+        }
+
+        .blossom-stem {
+            stroke: #27ae60;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* Sunflower */
+        .sunflower-petal {
+            fill: #f1c40f;
+            opacity: 0.9;
+        }
+
+        .sunflower-center {
+            fill: #d4a017;
+        }
+
+        .sunflower-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Stargazer */
+        .stargazer-petal {
+            fill: #e74c3c;
+            opacity: 0.85;
+        }
+
+        .stargazer-inner {
+            fill: #fff9e6;
+            opacity: 0.8;
+        }
+
+        .stargazer-center {
+            fill: #f39c12;
+        }
+
+        .stargazer-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Lily */
+        .lily-petal {
+            fill: #e8a2d6;
+            opacity: 0.9;
+        }
+
+        .lily-inner {
+            fill: #ffccee;
+        }
+
+        .lily-stamen {
+            fill: #f39c12;
+        }
+
+        .lily-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 150px;
+            left: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c98a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(201, 138, 138, 0.3);
+            z-index: 201;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-button.show {
+            animation: fadeInButton 1s ease-in-out 0s forwards;
+            pointer-events: auto;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 138, 138, 0.5);
+            background: linear-gradient(135deg, #e0b5b5 0%, #d49898 100%);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInButton {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Next Button */
+        .next-button {
+            position: fixed;
+            top: 150px;
+            right: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c98a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(201, 138, 138, 0.3);
+            z-index: 201;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .next-button.show {
+            animation: fadeInButton 1s ease-in-out 0s forwards;
+            pointer-events: auto;
+        }
+
+        .next-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 138, 138, 0.5);
+            background: linear-gradient(135deg, #e0b5b5 0%, #d49898 100%);
+        }
+
+        .next-button:active {
+            transform: translateY(0);
+        }
+
+        /* Third Panel */
+        .third-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            max-width: 90%;
+        }
+
+        .third-panel.show {
+            animation: fadeInMessage 2s ease-in-out 0s forwards;
+            pointer-events: auto;
+        }
+
+        .third-panel h2 {
+            font-size: 2.5em;
+            color: #5a4a42;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .third-panel p {
+            font-size: 1.2em;
+            color: #3d2817;
+            font-style: italic;
+            font-weight: 300;
+            margin-top: 55px;
+            margin-bottom: 20px;
+        }
+
+        /* Bee Styles */
+        .bee {
+            position: absolute;
+            animation: flyAround 8s ease-in-out infinite;
+        }
+
+        @keyframes flyAround {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -20px) rotate(10deg);
+            }
+            50% {
+                transform: translate(60px, 10px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(30px, 30px) rotate(5deg);
+            }
+        }
+
+        /* Bear Styles */
+        .grizzly-bear {
+            position: absolute;
+            animation: bearWalk 20s linear infinite;
+        }
+
+        @keyframes bearWalk {
+            0% {
+                left: -100px;
+                transform: scaleX(1);
+            }
+            48% {
+                left: calc(100% - 50px);
+                transform: scaleX(1);
+            }
+            52% {
+                left: calc(100% - 50px);
+                transform: scaleX(-1);
+            }
+            100% {
+                left: -100px;
+                transform: scaleX(-1);
+            }
+        }
+
+        .panda-bear {
+            position: absolute;
+            animation: pandaFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes pandaFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial Invitation -->
+        <div class="invitation" id="invitation">
+            <h1>Hi BeeBee Bubu Bear!! I want you to know how much you mean to me</h1>
+            <p>I even built this entire system specifically for you to show that I’m serious about making things right.</p>
+            <button class="invitation-button" id="blosmButton">Continue bZzBzZz</button>
+        </div>
+        <!-- Bees for Front Page -->
+        <div id="beesContainer"></div>
+        <!-- Flowers Container -->
+        <div class="flower-container" id="flowerContainer"></div>
+
+        <!-- Message -->
+        <div class="message" id="message">
+            <h2>Look, I’ve done some reflecting, and I hate that I’m the reason there’s weight between us right now.</h2>
+            <p>I messed up, and seeing how my actions affected you hurts more than I can put into words.</p>
+            <button class="back-button" id="backButton">Return</button>
+            <button class="next-button" id="nextButton">Next</button>
+        </div>
+        <!-- Grizzly Bears for Second Page -->
+        <div id="grizzlyContainer"></div>
+        <!-- Third Panel -->
+        <div class="third-panel" id="thirdPanel">
+            <h2>I’m really, really sorry, Bee, for not being the boyfriend you deserve. I’m really sorry, Bee, dahil nagkamali ako sa ginawa ko ngayon.</h2>
+            <p>Hindi ko nagawa yung promise ko; hindi ko natupad. I’m really sorry dahil patuloy ko pa ring nadaragdagan ang sama ng loob mo at ang bigat na dinadala mo. I’m really sorry, Bee. I promise, Bee, na aayusin ko 'to. Babawi ako sa'yo, Bee, at gagawin ko lahat para maayos ito, yung tayo</p>
+            <button class="back-button" id="backToSecond">Back</button>
+        </div>
+
+        <!-- Panda Bears for Third Page -->
+        <div id="pandaContainer"></div>
+    </div>
+
+    <script>
+        // Animal SVG Templates
+        function createBee(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <!-- Body -->
+                    <ellipse cx="0" cy="0" rx="15" ry="20" fill="#FFD700" />
+                    <!-- Stripes -->
+                    <rect x="-15" y="-8" width="30" height="4" fill="#000" opacity="0.8" />
+                    <rect x="-15" y="0" width="30" height="4" fill="#000" opacity="0.8" />
+                    <rect x="-15" y="8" width="30" height="4" fill="#000" opacity="0.8" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-25" r="12" fill="#FFD700" />
+                    <circle cx="-5" cy="-27" r="3" fill="#000" />
+                    <circle cx="5" cy="-27" r="3" fill="#000" />
+                    <!-- Smile -->
+                    <path d="M -4,-22 Q 0,-20 4,-22" stroke="#000" fill="none" stroke-width="1.5" />
+                    <!-- Antennae -->
+                    <line x1="-6" y1="-35" x2="-8" y2="-40" stroke="#000" stroke-width="2" />
+                    <line x1="6" y1="-35" x2="8" y2="-40" stroke="#000" stroke-width="2" />
+                    <circle cx="-8" cy="-40" r="2" fill="#000" />
+                    <circle cx="8" cy="-40" r="2" fill="#000" />
+                    <!-- Wings -->
+                    <ellipse cx="-10" cy="-5" rx="18" ry="10" fill="white" opacity="0.7" transform="rotate(-30)" />
+                    <ellipse cx="10" cy="-5" rx="18" ry="10" fill="white" opacity="0.7" transform="rotate(30)" />
+                    <!-- Stinger -->
+                    <path d="M 0,20 L 0,28 L 3,28 L 0,20 L -3,28 Z" fill="#000" />
+                </g>
+            `;
+        }
+
+        function createGrizzlyBear(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <!-- Body -->
+                    <ellipse cx="0" cy="10" rx="30" ry="35" fill="#8B4513" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-25" r="22" fill="#A0522D" />
+                    <!-- Ears drooping -->
+                    <circle cx="-18" cy="-38" r="8" fill="#8B4513" />
+                    <circle cx="18" cy="-38" r="8" fill="#8B4513" />
+                    <!-- Inner ears -->
+                    <circle cx="-18" cy="-38" r="4" fill="#D2691E" />
+                    <circle cx="18" cy="-38" r="4" fill="#D2691E" />
+                    <!-- Sad eyes (droopy) -->
+                    <ellipse cx="-8" cy="-26" rx="3" ry="5" fill="#000" transform="rotate(-15)" />
+                    <ellipse cx="8" cy="-26" rx="3" ry="5" fill="#000" transform="rotate(15)" />
+                    <!-- Tear drops -->
+                    <ellipse cx="-10" cy="-22" rx="2" ry="3" fill="#87CEEB" opacity="0.7" />
+                    <ellipse cx="10" cy="-22" rx="2" ry="3" fill="#87CEEB" opacity="0.7" />
+                    <!-- Snout -->
+                    <ellipse cx="0" cy="-18" rx="10" ry="8" fill="#D2691E" />
+                    <!-- Nose -->
+                    <ellipse cx="0" cy="-18" rx="5" ry="4" fill="#000" />
+                    <!-- Sad mouth (frown) -->
+                    <path d="M -6,-11 Q 0,-13 6,-11" stroke="#000" fill="none" stroke-width="2" />
+                    <!-- Arms hanging down sadly -->
+                    <ellipse cx="-25" cy="20" rx="8" ry="20" fill="#8B4513" transform="rotate(-5)" />
+                    <ellipse cx="25" cy="20" rx="8" ry="20" fill="#8B4513" transform="rotate(5)" />
+                    <!-- Legs -->
+                    <ellipse cx="-12" cy="42" rx="10" ry="15" fill="#8B4513" />
+                    <ellipse cx="12" cy="42" rx="10" ry="15" fill="#8B4513" />
+                    <!-- Paws -->
+                    <ellipse cx="-12" cy="52" rx="8" ry="6" fill="#D2691E" />
+                    <ellipse cx="12" cy="52" rx="8" ry="6" fill="#D2691E" />
+                </g>
+            `;
+        }
+
+        function createPandaBear(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <!-- Body -->
+                    <ellipse cx="0" cy="10" rx="28" ry="32" fill="white" />
+                    <!-- Black belly patch -->
+                    <ellipse cx="0" cy="15" rx="20" ry="22" fill="#000" opacity="0.8" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-25" r="20" fill="white" />
+                    <!-- Ears -->
+                    <circle cx="-16" cy="-38" r="7" fill="#000" />
+                    <circle cx="16" cy="-38" r="7" fill="#000" />
+                    <!-- Eye patches -->
+                    <ellipse cx="-8" cy="-24" rx="6" ry="8" fill="#000" transform="rotate(-20)" />
+                    <ellipse cx="8" cy="-24" rx="6" ry="8" fill="#000" transform="rotate(20)" />
+                    <!-- Eyes -->
+                    <circle cx="-7" cy="-25" r="3" fill="white" />
+                    <circle cx="7" cy="-25" r="3" fill="white" />
+                    <circle cx="-7" cy="-25" r="2" fill="#000" />
+                    <circle cx="7" cy="-25" r="2" fill="#000" />
+                    <!-- Nose -->
+                    <ellipse cx="0" cy="-18" rx="4" ry="3" fill="#000" />
+                    <!-- Mouth -->
+                    <path d="M -5,-15 Q 0,-13 5,-15" stroke="#000" fill="none" stroke-width="2" />
+                    <!-- Arms -->
+                    <ellipse cx="-22" cy="12" rx="7" ry="18" fill="#000" transform="rotate(-15)" />
+                    <ellipse cx="22" cy="12" rx="7" ry="18" fill="#000" transform="rotate(15)" />
+                    <!-- Legs -->
+                    <ellipse cx="-10" cy="38" rx="9" ry="14" fill="#000" />
+                    <ellipse cx="10" cy="38" rx="9" ry="14" fill="#000" />
+                    <!-- Paws -->
+                    <ellipse cx="-10" cy="48" rx="7" ry="5" fill="#000" />
+                    <ellipse cx="10" cy="48" rx="7" ry="5" fill="#000" />
+                </g>
+            `;
+        }
+
+        // Flower SVG Templates
+        function createRose(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="rose-stem" x1="0" y1="0" x2="0" y2="50" />
+                    <!-- Outer petals -->
+                    <ellipse class="rose-petal" cx="0" cy="-8" rx="8" ry="12" transform="rotate(0)" />
+                    <ellipse class="rose-petal" cx="7" cy="-5" rx="8" ry="12" transform="rotate(45)" />
+                    <ellipse class="rose-petal" cx="8" cy="3" rx="8" ry="12" transform="rotate(90)" />
+                    <ellipse class="rose-petal" cx="5" cy="10" rx="8" ry="12" transform="rotate(135)" />
+                    <ellipse class="rose-petal" cx="-5" cy="10" rx="8" ry="12" transform="rotate(225)" />
+                    <ellipse class="rose-petal" cx="-8" cy="3" rx="8" ry="12" transform="rotate(270)" />
+                    <ellipse class="rose-petal" cx="-7" cy="-5" rx="8" ry="12" transform="rotate(315)" />
+                    <!-- Inner petals -->
+                    <ellipse class="rose-petal-dark" cx="0" cy="-4" rx="5" ry="8" transform="rotate(0)" />
+                    <ellipse class="rose-petal-dark" cx="4" cy="-2" rx="5" ry="8" transform="rotate(90)" />
+                    <ellipse class="rose-petal-dark" cx="0" cy="3" rx="5" ry="8" transform="rotate(180)" />
+                    <ellipse class="rose-petal-dark" cx="-4" cy="-2" rx="5" ry="8" transform="rotate(270)" />
+                    <!-- Center -->
+                    <circle class="rose-petal-dark" cx="0" cy="0" r="3" />
+                </g>
+            `;
+        }
+
+        function createTulip(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="tulip-stem" x1="0" y1="0" x2="0" y2="45" />
+                    <!-- Petals -->
+                    <ellipse class="tulip-petal" cx="0" cy="-12" rx="7" ry="14" />
+                    <ellipse class="tulip-petal-alt" cx="6" cy="-6" rx="7" ry="14" transform="rotate(60)" />
+                    <ellipse class="tulip-petal" cx="-6" cy="-6" rx="7" ry="14" transform="rotate(-60)" />
+                    <!-- Center detail -->
+                    <ellipse class="tulip-petal-alt" cx="0" cy="-4" rx="4" ry="10" />
+                </g>
+            `;
+        }
+
+        function createCherryBlossom(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="blossom-stem" x1="0" y1="0" x2="0" y2="40" />
+                    <!-- Petals -->
+                    <ellipse class="blossom-petal" cx="0" cy="-8" rx="6" ry="10" />
+                    <ellipse class="blossom-petal" cx="7.5" cy="-2.5" rx="6" ry="10" transform="rotate(72)" />
+                    <ellipse class="blossom-petal" cx="4.6" cy="6.5" rx="6" ry="10" transform="rotate(144)" />
+                    <ellipse class="blossom-petal" cx="-4.6" cy="6.5" rx="6" ry="10" transform="rotate(216)" />
+                    <ellipse class="blossom-petal" cx="-7.5" cy="-2.5" rx="6" ry="10" transform="rotate(288)" />
+                    <!-- Center -->
+                    <circle class="blossom-center" cx="0" cy="0" r="2.5" />
+                </g>
+            `;
+        }
+
+        function createSunflower(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="sunflower-stem" x1="0" y1="0" x2="0" y2="50" />
+                    <!-- Outer petals -->
+                    <ellipse class="sunflower-petal" cx="0" cy="-12" rx="6" ry="14" />
+                    <ellipse class="sunflower-petal" cx="10.4" cy="-6" rx="6" ry="14" transform="rotate(45)" />
+                    <ellipse class="sunflower-petal" cx="12" cy="0" rx="6" ry="14" transform="rotate(90)" />
+                    <ellipse class="sunflower-petal" cx="10.4" cy="6" rx="6" ry="14" transform="rotate(135)" />
+                    <ellipse class="sunflower-petal" cx="0" cy="12" rx="6" ry="14" transform="rotate(180)" />
+                    <ellipse class="sunflower-petal" cx="-10.4" cy="6" rx="6" ry="14" transform="rotate(225)" />
+                    <ellipse class="sunflower-petal" cx="-12" cy="0" rx="6" ry="14" transform="rotate(270)" />
+                    <ellipse class="sunflower-petal" cx="-10.4" cy="-6" rx="6" ry="14" transform="rotate(315)" />
+                    <!-- Center -->
+                    <circle class="sunflower-center" cx="0" cy="0" r="5" />
+                </g>
+            `;
+        }
+
+        function createStargazer(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="stargazer-stem" x1="0" y1="0" x2="0" y2="45" />
+                    <!-- Petals -->
+                    <ellipse class="stargazer-petal" cx="0" cy="-10" rx="7" ry="13" />
+                    <ellipse class="stargazer-petal" cx="8.7" cy="-5" rx="7" ry="13" transform="rotate(60)" />
+                    <ellipse class="stargazer-petal" cx="8.7" cy="5" rx="7" ry="13" transform="rotate(120)" />
+                    <ellipse class="stargazer-petal" cx="0" cy="10" rx="7" ry="13" transform="rotate(180)" />
+                    <ellipse class="stargazer-petal" cx="-8.7" cy="5" rx="7" ry="13" transform="rotate(240)" />
+                    <ellipse class="stargazer-petal" cx="-8.7" cy="-5" rx="7" ry="13" transform="rotate(300)" />
+                    <!-- Inner spots -->
+                    <circle class="stargazer-inner" cx="0" cy="-6" r="1.5" />
+                    <circle class="stargazer-inner" cx="5" cy="2" r="1.5" />
+                    <circle class="stargazer-inner" cx="-5" cy="2" r="1.5" />
+                    <!-- Center -->
+                    <circle class="stargazer-center" cx="0" cy="0" r="2" />
+                </g>
+            `;
+        }
+
+        function createLily(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="lily-stem" x1="0" y1="0" x2="0" y2="48" />
+                    <!-- Petals -->
+                    <ellipse class="lily-petal" cx="0" cy="-9" rx="6" ry="13" />
+                    <ellipse class="lily-petal" cx="7.8" cy="-4.5" rx="6" ry="13" transform="rotate(60)" />
+                    <ellipse class="lily-petal" cx="7.8" cy="4.5" rx="6" ry="13" transform="rotate(120)" />
+                    <ellipse class="lily-petal" cx="0" cy="9" rx="6" ry="13" transform="rotate(180)" />
+                    <ellipse class="lily-petal" cx="-7.8" cy="4.5" rx="6" ry="13" transform="rotate(240)" />
+                    <ellipse class="lily-petal" cx="-7.8" cy="-4.5" rx="6" ry="13" transform="rotate(300)" />
+                    <!-- Inner petal color -->
+                    <ellipse class="lily-inner" cx="0" cy="-6" rx="4" ry="9" />
+                    <ellipse class="lily-inner" cx="5.2" cy="-3" rx="4" ry="9" transform="rotate(60)" />
+                    <ellipse class="lily-inner" cx="5.2" cy="3" rx="4" ry="9" transform="rotate(120)" />
+                    <!-- Stamens -->
+                    <circle class="lily-stamen" cx="0" cy="0" r="1.5" />
+                    <circle class="lily-stamen" cx="2" cy="-1.5" r="1" />
+                    <circle class="lily-stamen" cx="-2" cy="-1.5" r="1" />
+                </g>
+            `;
+        }
+
+        // Initialize bees on front page
+        function initializeBees() {
+            const beesContainer = document.getElementById('beesContainer');
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.pointerEvents = 'none';
+            svg.style.zIndex = '99';
+
+            // Create multiple bees
+            const beePositions = [
+                { x: window.innerWidth * 0.15, y: window.innerHeight * 0.2 },
+                { x: window.innerWidth * 0.85, y: window.innerHeight * 0.3 },
+                { x: window.innerWidth * 0.25, y: window.innerHeight * 0.7 },
+                { x: window.innerWidth * 0.75, y: window.innerHeight * 0.75 },
+                { x: window.innerWidth * 0.5, y: window.innerHeight * 0.15 }
+            ];
+
+            beePositions.forEach((pos, index) => {
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.classList.add('bee');
+                g.style.animationDelay = (index * 0.5) + 's';
+                g.innerHTML = createBee(pos.x, pos.y, 0.8);
+                svg.appendChild(g);
+            });
+
+            beesContainer.appendChild(svg);
+        }
+
+        // Initialize grizzly bears on second page
+        function initializeGrizzlies() {
+            const grizzlyContainer = document.getElementById('grizzlyContainer');
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.pointerEvents = 'none';
+            svg.style.zIndex = '49';
+
+            // Create sad grizzly bears positioned at bottom of screen
+            const bearPositions = [
+                { x: window.innerWidth * 0.15, y: window.innerHeight * 0.75 },
+                { x: window.innerWidth * 0.5, y: window.innerHeight * 0.8 },
+                { x: window.innerWidth * 0.85, y: window.innerHeight * 0.75 }
+            ];
+
+            bearPositions.forEach((pos, index) => {
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.innerHTML = createGrizzlyBear(pos.x, pos.y, 1.0);
+                svg.appendChild(g);
+            });
+
+            grizzlyContainer.appendChild(svg);
+        }
+
+        // Initialize pandas on third page with grizzly giving flowers
+        function initializePandas() {
+            const pandaContainer = document.getElementById('pandaContainer');
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.pointerEvents = 'none';
+            svg.style.zIndex = '299';
+
+            // Create central scene: Grizzly giving flowers to Panda
+            const centerX = window.innerWidth * 0.5;
+            const centerY = window.innerHeight * 0.25;
+
+            // Create grizzly bear (left side, holding flowers)
+            const grizzlyGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            grizzlyGroup.innerHTML = `
+                <g transform="translate(${centerX - 100}, ${centerY}) scale(1.3)">
+                    <!-- Body -->
+                    <ellipse cx="0" cy="10" rx="30" ry="35" fill="#8B4513" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-25" r="22" fill="#A0522D" />
+                    <!-- Ears -->
+                    <circle cx="-18" cy="-40" r="8" fill="#8B4513" />
+                    <circle cx="18" cy="-40" r="8" fill="#8B4513" />
+                    <circle cx="-18" cy="-40" r="4" fill="#D2691E" />
+                    <circle cx="18" cy="-40" r="4" fill="#D2691E" />
+                    <!-- Happy eyes -->
+                    <ellipse cx="-8" cy="-27" rx="3" ry="4" fill="#000" />
+                    <ellipse cx="8" cy="-27" rx="3" ry="4" fill="#000" />
+                    <circle cx="-7" cy="-28" r="1.5" fill="white" />
+                    <circle cx="9" cy="-28" r="1.5" fill="white" />
+                    <!-- Snout -->
+                    <ellipse cx="0" cy="-18" rx="10" ry="8" fill="#D2691E" />
+                    <!-- Nose -->
+                    <ellipse cx="0" cy="-18" rx="5" ry="4" fill="#000" />
+                    <!-- Happy smile -->
+                    <path d="M -6,-14 Q 0,-11 6,-14" stroke="#000" fill="none" stroke-width="2" />
+                    <!-- Left arm down -->
+                    <ellipse cx="-25" cy="20" rx="8" ry="20" fill="#8B4513" transform="rotate(-5)" />
+                    <!-- Right arm extended with flowers -->
+                    <ellipse cx="35" cy="0" rx="8" ry="22" fill="#8B4513" transform="rotate(45)" />
+                    <!-- Bouquet of flowers in right paw -->
+                    <g transform="translate(55, -10)">
+                        <!-- Rose -->
+                        <circle cx="0" cy="0" r="8" fill="#e74c3c" />
+                        <circle cx="0" cy="0" r="4" fill="#c0392b" />
+                        <line x1="0" y1="5" x2="0" y2="25" stroke="#27ae60" stroke-width="2" />
+                        <!-- Tulip -->
+                        <ellipse cx="-10" cy="-5" rx="6" ry="10" fill="#f39c12" />
+                        <line x1="-10" y1="3" x2="-10" y2="25" stroke="#27ae60" stroke-width="2" />
+                        <!-- Lily -->
+                        <ellipse cx="10" cy="-3" rx="6" ry="10" fill="#e8a2d6" />
+                        <line x1="10" y1="5" x2="10" y2="25" stroke="#27ae60" stroke-width="2" />
+                        <!-- Wrapping -->
+                        <path d="M -15,20 L -12,30 L 15,30 L 18,20" fill="#d4a5a5" opacity="0.7" />
+                        <path d="M -10,25 Q 0,22 10,25" stroke="#c98a8a" stroke-width="2" fill="none" />
+                    </g>
+                    <!-- Legs -->
+                    <ellipse cx="-12" cy="42" rx="10" ry="15" fill="#8B4513" />
+                    <ellipse cx="12" cy="42" rx="10" ry="15" fill="#8B4513" />
+                    <!-- Paws -->
+                    <ellipse cx="-12" cy="52" rx="8" ry="6" fill="#D2691E" />
+                    <ellipse cx="12" cy="52" rx="8" ry="6" fill="#D2691E" />
+                </g>
+            `;
+            svg.appendChild(grizzlyGroup);
+
+            // Create panda bear (right side, receiving flowers)
+            const pandaGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            pandaGroup.innerHTML = `
+                <g transform="translate(${centerX + 120}, ${centerY}) scale(1.3)">
+                    <!-- Body -->
+                    <ellipse cx="0" cy="10" rx="28" ry="32" fill="white" />
+                    <ellipse cx="0" cy="15" rx="20" ry="22" fill="#000" opacity="0.8" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-25" r="20" fill="white" />
+                    <!-- Ears -->
+                    <circle cx="-16" cy="-38" r="7" fill="#000" />
+                    <circle cx="16" cy="-38" r="7" fill="#000" />
+                    <!-- Eye patches -->
+                    <ellipse cx="-8" cy="-24" rx="6" ry="8" fill="#000" transform="rotate(-20)" />
+                    <ellipse cx="8" cy="-24" rx="6" ry="8" fill="#000" transform="rotate(20)" />
+                    <!-- Happy eyes -->
+                    <circle cx="-7" cy="-25" r="3" fill="white" />
+                    <circle cx="7" cy="-25" r="3" fill="white" />
+                    <ellipse cx="-7" cy="-24" rx="2" ry="3" fill="#000" transform="rotate(20)" />
+                    <ellipse cx="7" cy="-24" rx="2" ry="3" fill="#000" transform="rotate(-20)" />
+                    <!-- Nose -->
+                    <ellipse cx="0" cy="-18" rx="4" ry="3" fill="#000" />
+                    <!-- Happy smile -->
+                    <path d="M -5,-15 Q 0,-12 5,-15" stroke="#000" fill="none" stroke-width="2" />
+                    <!-- Blush -->
+                    <ellipse cx="-15" cy="-20" rx="4" ry="3" fill="#ffb6c1" opacity="0.6" />
+                    <ellipse cx="15" cy="-20" rx="4" ry="3" fill="#ffb6c1" opacity="0.6" />
+                    <!-- Left arm extended toward grizzly -->
+                    <ellipse cx="-30" cy="5" rx="7" ry="18" fill="#000" transform="rotate(-35)" />
+                    <!-- Right arm -->
+                    <ellipse cx="22" cy="12" rx="7" ry="18" fill="#000" transform="rotate(15)" />
+                    <!-- Legs -->
+                    <ellipse cx="-10" cy="38" rx="9" ry="14" fill="#000" />
+                    <ellipse cx="10" cy="38" rx="9" ry="14" fill="#000" />
+                    <!-- Paws -->
+                    <ellipse cx="-10" cy="48" rx="7" ry="5" fill="#000" />
+                    <ellipse cx="10" cy="48" rx="7" ry="5" fill="#000" />
+                </g>
+            `;
+            svg.appendChild(pandaGroup);
+
+            // Add floating hearts
+            const hearts = [
+                { x: centerX - 30, y: centerY - 100, delay: 0 },
+                { x: centerX + 40, y: centerY - 120, delay: 0.3 },
+                { x: centerX + 10, y: centerY - 140, delay: 0.6 }
+            ];
+
+            hearts.forEach((heart) => {
+                const heartGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                heartGroup.innerHTML = `
+                    <g transform="translate(${heart.x}, ${heart.y})" opacity="0.7">
+                        <path d="M 0,-5 
+                                 C -10,-15 -20,-15 -20,-5
+                                 C -20,5 0,15 0,15
+                                 C 0,15 20,5 20,-5
+                                 C 20,-15 10,-15 0,-5 Z" 
+                              fill="#ff69b4" />
+                    </g>
+                `;
+                heartGroup.style.animation = `pandaFloat 3s ease-in-out ${heart.delay}s infinite`;
+                svg.appendChild(heartGroup);
+            });
+
+            // Add many decorative flowers on third page
+            const flowerTypes = ['rose', 'tulip', 'blossom', 'sunflower', 'stargazer', 'lily'];
+            const thirdPageFlowers = [];
+
+            // Left side flowers
+            for (let i = 0; i < 18; i++) {
+                thirdPageFlowers.push({
+                    type: flowerTypes[Math.floor(Math.random() * flowerTypes.length)],
+                    x: 20 + Math.random() * 140,
+                    y: 120 + Math.random() * (window.innerHeight - 200),
+                    size: 0.35 + Math.random() * 0.35
+                });
+            }
+
+            // Right side flowers
+            for (let i = 0; i < 18; i++) {
+                thirdPageFlowers.push({
+                    type: flowerTypes[Math.floor(Math.random() * flowerTypes.length)],
+                    x: (window.innerWidth - 160) + Math.random() * 140,
+                    y: 120 + Math.random() * (window.innerHeight - 200),
+                    size: 0.35 + Math.random() * 0.35
+                });
+            }
+
+            // Bottom flowers
+            for (let i = 0; i < 24; i++) {
+                thirdPageFlowers.push({
+                    type: flowerTypes[Math.floor(Math.random() * flowerTypes.length)],
+                    x: 30 + Math.random() * (window.innerWidth - 60),
+                    y: (window.innerHeight * 0.68) + Math.random() * (window.innerHeight * 0.25),
+                    size: 0.4 + Math.random() * 0.45
+                });
+            }
+
+            thirdPageFlowers.forEach((flower) => {
+                let flowerSVG = '';
+
+                switch (flower.type) {
+                    case 'rose':
+                        flowerSVG = createRose(flower.x, flower.y, flower.size);
+                        break;
+                    case 'tulip':
+                        flowerSVG = createTulip(flower.x, flower.y, flower.size);
+                        break;
+                    case 'blossom':
+                        flowerSVG = createCherryBlossom(flower.x, flower.y, flower.size);
+                        break;
+                    case 'sunflower':
+                        flowerSVG = createSunflower(flower.x, flower.y, flower.size);
+                        break;
+                    case 'stargazer':
+                        flowerSVG = createStargazer(flower.x, flower.y, flower.size);
+                        break;
+                    case 'lily':
+                        flowerSVG = createLily(flower.x, flower.y, flower.size);
+                        break;
+                }
+
+                if (flowerSVG) {
+                    const flowerGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    flowerGroup.classList.add('flower');
+                    flowerGroup.style.animationDelay = (Math.random() * 1.2) + 's';
+                    flowerGroup.style.opacity = '0.95';
+                    flowerGroup.innerHTML = flowerSVG;
+                    svg.appendChild(flowerGroup);
+                }
+            });
+
+            pandaContainer.appendChild(svg);
+        }
+
+        // Initialize event listeners
+        document.getElementById('blosmButton').addEventListener('click', bloomFlowers);
+        document.getElementById('backButton').addEventListener('click', resetPage);
+        document.getElementById('nextButton').addEventListener('click', showThirdPanel);
+        document.getElementById('backToSecond').addEventListener('click', backToSecondPanel);
+
+        // Initialize animals on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeBees();
+        });
+
+        function bloomFlowers() {
+            const invitation = document.getElementById('invitation');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const message = document.getElementById('message');
+            const beesContainer = document.getElementById('beesContainer');
+
+            // Hide invitation and bees
+            invitation.classList.add('hidden');
+            beesContainer.style.display = 'none';
+
+            // Initialize grizzly bears for second page
+            initializeGrizzlies();
+
+            // Create flowers in SVG
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+
+            // Arrays to hold flower data
+            const flowers = [];
+
+            // Generate rose flowers
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.6 + Math.random() * 0.8;
+                flowers.push({ type: 'rose', x, y, size });
+            }
+
+            // Generate tulip flowers
+            for (let i = 0; i < 6; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.7;
+                flowers.push({ type: 'tulip', x, y, size });
+            }
+
+            // Generate cherry blossom flowers
+            for (let i = 0; i < 8; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.4 + Math.random() * 0.6;
+                flowers.push({ type: 'blossom', x, y, size });
+            }
+
+            // Generate sunflower flowers
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.8;
+                flowers.push({ type: 'sunflower', x, y, size });
+            }
+
+            // Generate stargazer flowers
+            for (let i = 0; i < 6; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.7;
+                flowers.push({ type: 'stargazer', x, y, size });
+            }
+
+            // Generate lily flowers
+            for (let i = 0; i < 7; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.75;
+                flowers.push({ type: 'lily', x, y, size });
+            }
+
+            // Render flowers with staggered animation
+            flowers.forEach((flower, index) => {
+                let flowerSVG;
+                switch (flower.type) {
+                    case 'rose':
+                        flowerSVG = createRose(flower.x, flower.y, flower.size);
+                        break;
+                    case 'tulip':
+                        flowerSVG = createTulip(flower.x, flower.y, flower.size);
+                        break;
+                    case 'blossom':
+                        flowerSVG = createCherryBlossom(flower.x, flower.y, flower.size);
+                        break;
+                    case 'sunflower':
+                        flowerSVG = createSunflower(flower.x, flower.y, flower.size);
+                        break;
+                    case 'stargazer':
+                        flowerSVG = createStargazer(flower.x, flower.y, flower.size);
+                        break;
+                    case 'lily':
+                        flowerSVG = createLily(flower.x, flower.y, flower.size);
+                        break;
+                }
+                
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.classList.add('flower');
+                g.style.animationDelay = (index * 0.05) + 's';
+                g.innerHTML = flowerSVG;
+                svg.appendChild(g);
+            });
+
+            flowerContainer.appendChild(svg);
+            flowerContainer.classList.add('visible');
+
+            // Show message after flowers bloom
+            setTimeout(() => {
+                message.classList.add('show');
+                document.getElementById('backButton').classList.add('show');
+                document.getElementById('nextButton').classList.add('show');
+            }, 1500);
+        }
+
+        function showThirdPanel() {
+            const message = document.getElementById('message');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const thirdPanel = document.getElementById('thirdPanel');
+            const backButton = document.getElementById('backButton');
+            const nextButton = document.getElementById('nextButton');
+            const grizzlyContainer = document.getElementById('grizzlyContainer');
+
+            // Hide second panel elements
+            message.classList.remove('show');
+            backButton.classList.remove('show');
+            nextButton.classList.remove('show');
+            flowerContainer.classList.remove('visible');
+            grizzlyContainer.style.display = 'none';
+
+            // Show third panel and pandas
+            setTimeout(() => {
+                thirdPanel.classList.add('show');
+                document.getElementById('backToSecond').classList.add('show');
+                initializePandas();
+            }, 300);
+        }
+
+        function backToSecondPanel() {
+            const message = document.getElementById('message');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const thirdPanel = document.getElementById('thirdPanel');
+            const backButton = document.getElementById('backButton');
+            const nextButton = document.getElementById('nextButton');
+            const backToSecond = document.getElementById('backToSecond');
+            const pandaContainer = document.getElementById('pandaContainer');
+            const grizzlyContainer = document.getElementById('grizzlyContainer');
+
+            // Hide third panel and pandas
+            thirdPanel.classList.remove('show');
+            backToSecond.classList.remove('show');
+            pandaContainer.innerHTML = '';
+
+            // Show second panel and grizzlies again
+            setTimeout(() => {
+                flowerContainer.classList.add('visible');
+                message.classList.add('show');
+                backButton.classList.add('show');
+                nextButton.classList.add('show');
+                grizzlyContainer.style.display = 'block';
+            }, 300);
+        }
+
+        function resetPage() {
+            const invitation = document.getElementById('invitation');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const message = document.getElementById('message');
+            const backButton = document.getElementById('backButton');
+            const nextButton = document.getElementById('nextButton');
+            const thirdPanel = document.getElementById('thirdPanel');
+            const backToSecond = document.getElementById('backToSecond');
+            const beesContainer = document.getElementById('beesContainer');
+            const grizzlyContainer = document.getElementById('grizzlyContainer');
+            const pandaContainer = document.getElementById('pandaContainer');
+
+            // Reset all elements
+            invitation.classList.remove('hidden');
+            flowerContainer.classList.remove('visible');
+            message.classList.remove('show');
+            backButton.classList.remove('show');
+            nextButton.classList.remove('show');
+            thirdPanel.classList.remove('show');
+            backToSecond.classList.remove('show');
+
+            // Show bees again
+            beesContainer.style.display = 'block';
+
+            // Clear flowers and animals
+            flowerContainer.innerHTML = '';
+            grizzlyContainer.innerHTML = '';
+            pandaContainer.innerHTML = '';
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Flowers will scale with the SVG viewBox
+        });
+    </script>
+</body>
+</html>

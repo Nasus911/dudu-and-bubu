@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Initial Invitation */
+        .invitation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 100;
+            transition: opacity 0.8s ease-out;
+            opacity: 1;
+        }
+
+        .invitation.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .invitation h1 {
+            font-size: 3.5em;
+            color: #5a4a42;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .invitation p {
+            font-size: 1.3em;
+            color: #8b7355;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .invitation-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c98a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(201, 138, 138, 0.3);
+            text-decoration: none;
+        }
+
+        .invitation-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 138, 138, 0.5);
+            background: linear-gradient(135deg, #e0b5b5 0%, #d49898 100%);
+        }
+
+        .invitation-button:active {
+            transform: translateY(0);
+        }
+
+        /* Flower Container */
+        .flower-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in 0.3s;
+            z-index: 50;
+        }
+
+        .flower-container.visible {
+            opacity: 1;
+        }
+
+        .flower {
+            position: absolute;
+            animation: bloom 0.8s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            from {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Message */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            max-width: 90%;
+        }
+
+        .message.show {
+            animation: fadeInMessage 2s ease-in-out 0s forwards;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .message h2 {
+            font-size: 2.5em;
+            color: #5a4a42;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .message p {
+            font-size: 1.2em;
+            color: #3d2817;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* SVG Styling */
+        svg {
+            filter: drop-shadow(0 2px 4px rgba(90, 74, 66, 0.1));
+        }
+
+        /* Rose */
+        .rose-petal {
+            fill: #e74c3c;
+            opacity: 0.9;
+        }
+
+        .rose-petal-dark {
+            fill: #c0392b;
+        }
+
+        .rose-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Tulip */
+        .tulip-petal {
+            fill: #f39c12;
+            opacity: 0.85;
+        }
+
+        .tulip-petal-alt {
+            fill: #e67e22;
+        }
+
+        .tulip-stem {
+            stroke: #2ecc71;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Cherry Blossom */
+        .blossom-petal {
+            fill: #f1c40f;
+            opacity: 0.9;
+        }
+
+        .blossom-center {
+            fill: #e74c3c;
+        }
+
+        .blossom-stem {
+            stroke: #27ae60;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* Sunflower */
+        .sunflower-petal {
+            fill: #f1c40f;
+            opacity: 0.9;
+        }
+
+        .sunflower-center {
+            fill: #d4a017;
+        }
+
+        .sunflower-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Stargazer */
+        .stargazer-petal {
+            fill: #e74c3c;
+            opacity: 0.85;
+        }
+
+        .stargazer-inner {
+            fill: #fff9e6;
+            opacity: 0.8;
+        }
+
+        .stargazer-center {
+            fill: #f39c12;
+        }
+
+        .stargazer-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Lily */
+        .lily-petal {
+            fill: #e8a2d6;
+            opacity: 0.9;
+        }
+
+        .lily-inner {
+            fill: #ffccee;
+        }
+
+        .lily-stamen {
+            fill: #f39c12;
+        }
+
+        .lily-stem {
+            stroke: #27ae60;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 150px;
+            left: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c98a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(201, 138, 138, 0.3);
+            z-index: 201;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-button.show {
+            animation: fadeInButton 1s ease-in-out 0s forwards;
+            pointer-events: auto;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 138, 138, 0.5);
+            background: linear-gradient(135deg, #e0b5b5 0%, #d49898 100%);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInButton {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial Invitation -->
+        <div class="invitation" id="invitation">
+            <h1>Hi BeeBee Bubu Bear!!</h1>
+            <p>Why naman ang ganda ganda mo baby :p</p>
+            <button class="invitation-button" id="blosmButton">Continue bZzBzZz</button>
+        </div>
+
+        <!-- Flowers Container -->
+        <div class="flower-container" id="flowerContainer"></div>
+
+        <!-- Message -->
+        <div class="message" id="message">
+            <h2>Happy Anniversary baby ko!!</h2>
+            <p>Ito muna sa ngayon baby ang gift ko sayo huh, babawi ako sayo baby pag nagkaroon na ako.</p>
+            <button class="back-button" id="backButton">Return</button>
+        </div>
+    </div>
+
+    <script>
+        // Flower SVG Templates
+        function createRose(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="rose-stem" x1="0" y1="0" x2="0" y2="50" />
+                    <!-- Outer petals -->
+                    <ellipse class="rose-petal" cx="0" cy="-8" rx="8" ry="12" transform="rotate(0)" />
+                    <ellipse class="rose-petal" cx="7" cy="-5" rx="8" ry="12" transform="rotate(45)" />
+                    <ellipse class="rose-petal" cx="8" cy="3" rx="8" ry="12" transform="rotate(90)" />
+                    <ellipse class="rose-petal" cx="5" cy="10" rx="8" ry="12" transform="rotate(135)" />
+                    <ellipse class="rose-petal" cx="-5" cy="10" rx="8" ry="12" transform="rotate(225)" />
+                    <ellipse class="rose-petal" cx="-8" cy="3" rx="8" ry="12" transform="rotate(270)" />
+                    <ellipse class="rose-petal" cx="-7" cy="-5" rx="8" ry="12" transform="rotate(315)" />
+                    <!-- Inner petals -->
+                    <ellipse class="rose-petal-dark" cx="0" cy="-4" rx="5" ry="8" transform="rotate(0)" />
+                    <ellipse class="rose-petal-dark" cx="4" cy="-2" rx="5" ry="8" transform="rotate(90)" />
+                    <ellipse class="rose-petal-dark" cx="0" cy="3" rx="5" ry="8" transform="rotate(180)" />
+                    <ellipse class="rose-petal-dark" cx="-4" cy="-2" rx="5" ry="8" transform="rotate(270)" />
+                    <!-- Center -->
+                    <circle class="rose-petal-dark" cx="0" cy="0" r="3" />
+                </g>
+            `;
+        }
+
+        function createTulip(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="tulip-stem" x1="0" y1="0" x2="0" y2="45" />
+                    <!-- Petals -->
+                    <ellipse class="tulip-petal" cx="0" cy="-12" rx="7" ry="14" />
+                    <ellipse class="tulip-petal-alt" cx="6" cy="-6" rx="7" ry="14" transform="rotate(60)" />
+                    <ellipse class="tulip-petal" cx="-6" cy="-6" rx="7" ry="14" transform="rotate(-60)" />
+                    <!-- Center detail -->
+                    <ellipse class="tulip-petal-alt" cx="0" cy="-4" rx="4" ry="10" />
+                </g>
+            `;
+        }
+
+        function createCherryBlossom(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="blossom-stem" x1="0" y1="0" x2="0" y2="40" />
+                    <!-- Petals -->
+                    <ellipse class="blossom-petal" cx="0" cy="-8" rx="6" ry="10" />
+                    <ellipse class="blossom-petal" cx="7.5" cy="-2.5" rx="6" ry="10" transform="rotate(72)" />
+                    <ellipse class="blossom-petal" cx="4.6" cy="6.5" rx="6" ry="10" transform="rotate(144)" />
+                    <ellipse class="blossom-petal" cx="-4.6" cy="6.5" rx="6" ry="10" transform="rotate(216)" />
+                    <ellipse class="blossom-petal" cx="-7.5" cy="-2.5" rx="6" ry="10" transform="rotate(288)" />
+                    <!-- Center -->
+                    <circle class="blossom-center" cx="0" cy="0" r="2.5" />
+                </g>
+            `;
+        }
+
+        function createSunflower(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="sunflower-stem" x1="0" y1="0" x2="0" y2="50" />
+                    <!-- Outer petals -->
+                    <ellipse class="sunflower-petal" cx="0" cy="-12" rx="6" ry="14" />
+                    <ellipse class="sunflower-petal" cx="10.4" cy="-6" rx="6" ry="14" transform="rotate(45)" />
+                    <ellipse class="sunflower-petal" cx="12" cy="0" rx="6" ry="14" transform="rotate(90)" />
+                    <ellipse class="sunflower-petal" cx="10.4" cy="6" rx="6" ry="14" transform="rotate(135)" />
+                    <ellipse class="sunflower-petal" cx="0" cy="12" rx="6" ry="14" transform="rotate(180)" />
+                    <ellipse class="sunflower-petal" cx="-10.4" cy="6" rx="6" ry="14" transform="rotate(225)" />
+                    <ellipse class="sunflower-petal" cx="-12" cy="0" rx="6" ry="14" transform="rotate(270)" />
+                    <ellipse class="sunflower-petal" cx="-10.4" cy="-6" rx="6" ry="14" transform="rotate(315)" />
+                    <!-- Center -->
+                    <circle class="sunflower-center" cx="0" cy="0" r="5" />
+                </g>
+            `;
+        }
+
+        function createStargazer(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="stargazer-stem" x1="0" y1="0" x2="0" y2="45" />
+                    <!-- Petals -->
+                    <ellipse class="stargazer-petal" cx="0" cy="-10" rx="7" ry="13" />
+                    <ellipse class="stargazer-petal" cx="8.7" cy="-5" rx="7" ry="13" transform="rotate(60)" />
+                    <ellipse class="stargazer-petal" cx="8.7" cy="5" rx="7" ry="13" transform="rotate(120)" />
+                    <ellipse class="stargazer-petal" cx="0" cy="10" rx="7" ry="13" transform="rotate(180)" />
+                    <ellipse class="stargazer-petal" cx="-8.7" cy="5" rx="7" ry="13" transform="rotate(240)" />
+                    <ellipse class="stargazer-petal" cx="-8.7" cy="-5" rx="7" ry="13" transform="rotate(300)" />
+                    <!-- Inner spots -->
+                    <circle class="stargazer-inner" cx="0" cy="-6" r="1.5" />
+                    <circle class="stargazer-inner" cx="5" cy="2" r="1.5" />
+                    <circle class="stargazer-inner" cx="-5" cy="2" r="1.5" />
+                    <!-- Center -->
+                    <circle class="stargazer-center" cx="0" cy="0" r="2" />
+                </g>
+            `;
+        }
+
+        function createLily(x, y, size) {
+            return `
+                <g transform="translate(${x}, ${y}) scale(${size})">
+                    <line class="lily-stem" x1="0" y1="0" x2="0" y2="48" />
+                    <!-- Petals -->
+                    <ellipse class="lily-petal" cx="0" cy="-9" rx="6" ry="13" />
+                    <ellipse class="lily-petal" cx="7.8" cy="-4.5" rx="6" ry="13" transform="rotate(60)" />
+                    <ellipse class="lily-petal" cx="7.8" cy="4.5" rx="6" ry="13" transform="rotate(120)" />
+                    <ellipse class="lily-petal" cx="0" cy="9" rx="6" ry="13" transform="rotate(180)" />
+                    <ellipse class="lily-petal" cx="-7.8" cy="4.5" rx="6" ry="13" transform="rotate(240)" />
+                    <ellipse class="lily-petal" cx="-7.8" cy="-4.5" rx="6" ry="13" transform="rotate(300)" />
+                    <!-- Inner petal color -->
+                    <ellipse class="lily-inner" cx="0" cy="-6" rx="4" ry="9" />
+                    <ellipse class="lily-inner" cx="5.2" cy="-3" rx="4" ry="9" transform="rotate(60)" />
+                    <ellipse class="lily-inner" cx="5.2" cy="3" rx="4" ry="9" transform="rotate(120)" />
+                    <!-- Stamens -->
+                    <circle class="lily-stamen" cx="0" cy="0" r="1.5" />
+                    <circle class="lily-stamen" cx="2" cy="-1.5" r="1" />
+                    <circle class="lily-stamen" cx="-2" cy="-1.5" r="1" />
+                </g>
+            `;
+        }
+
+        // Initialize event listeners
+        document.getElementById('blosmButton').addEventListener('click', bloomFlowers);
+        document.getElementById('backButton').addEventListener('click', resetPage);
+
+        function bloomFlowers() {
+            const invitation = document.getElementById('invitation');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const message = document.getElementById('message');
+
+            // Hide invitation
+            invitation.classList.add('hidden');
+
+            // Create flowers in SVG
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+
+            // Arrays to hold flower data
+            const flowers = [];
+
+            // Generate rose flowers
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.6 + Math.random() * 0.8;
+                flowers.push({ type: 'rose', x, y, size });
+            }
+
+            // Generate tulip flowers
+            for (let i = 0; i < 6; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.7;
+                flowers.push({ type: 'tulip', x, y, size });
+            }
+
+            // Generate cherry blossom flowers
+            for (let i = 0; i < 8; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.4 + Math.random() * 0.6;
+                flowers.push({ type: 'blossom', x, y, size });
+            }
+
+            // Generate sunflower flowers
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.8;
+                flowers.push({ type: 'sunflower', x, y, size });
+            }
+
+            // Generate stargazer flowers
+            for (let i = 0; i < 6; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.7;
+                flowers.push({ type: 'stargazer', x, y, size });
+            }
+
+            // Generate lily flowers
+            for (let i = 0; i < 7; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = 0.5 + Math.random() * 0.75;
+                flowers.push({ type: 'lily', x, y, size });
+            }
+
+            // Render flowers with staggered animation
+            flowers.forEach((flower, index) => {
+                let flowerSVG;
+                switch (flower.type) {
+                    case 'rose':
+                        flowerSVG = createRose(flower.x, flower.y, flower.size);
+                        break;
+                    case 'tulip':
+                        flowerSVG = createTulip(flower.x, flower.y, flower.size);
+                        break;
+                    case 'blossom':
+                        flowerSVG = createCherryBlossom(flower.x, flower.y, flower.size);
+                        break;
+                    case 'sunflower':
+                        flowerSVG = createSunflower(flower.x, flower.y, flower.size);
+                        break;
+                    case 'stargazer':
+                        flowerSVG = createStargazer(flower.x, flower.y, flower.size);
+                        break;
+                    case 'lily':
+                        flowerSVG = createLily(flower.x, flower.y, flower.size);
+                        break;
+                }
+                
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.classList.add('flower');
+                g.style.animationDelay = (index * 0.05) + 's';
+                g.innerHTML = flowerSVG;
+                svg.appendChild(g);
+            });
+
+            flowerContainer.appendChild(svg);
+            flowerContainer.classList.add('visible');
+
+            // Show message after flowers bloom
+            setTimeout(() => {
+                message.classList.add('show');
+                document.getElementById('backButton').classList.add('show');
+            }, 1500);
+        }
+
+        function resetPage() {
+            const invitation = document.getElementById('invitation');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const message = document.getElementById('message');
+            const backButton = document.getElementById('backButton');
+
+            // Reset all elements
+            invitation.classList.remove('hidden');
+            flowerContainer.classList.remove('visible');
+            message.classList.remove('show');
+            backButton.classList.remove('show');
+
+            // Clear flowers
+            flowerContainer.innerHTML = '';
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Flowers will scale with the SVG viewBox
+        });
+    </script>
+</body>
+</html>
